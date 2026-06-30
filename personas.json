@@ -1,0 +1,333 @@
+{
+  "_meta": {
+    "note": "Synthetic personas. Identifiers (name, email, phone, ClientId) are fabricated. All membership / pricing / program data uses actual Mindbody catalog values pulled from Deka Lash Green Tree (SiteId 5748465). Each persona's `mindbody_responses.*` mirrors the exact response shape Mindbody returns for the listed endpoints — drop them into the doc verbatim."
+  },
+
+  "maya": {
+    "display_name": "Maya Chen",
+    "tier_label": "New visitor",
+    "tier_label_short": "NEW",
+    "narrative": "First-time visitor. Found the widget via Google search. Filling in the lead-capture form with a fresh email Mindbody hasn't seen.",
+    "lead_form": {
+      "first_name": "Maya",
+      "last_name": "Chen",
+      "email": "maya.chen.demo@example.com",
+      "phone": "412-555-0142",
+      "marketing_consent": true
+    },
+    "mindbody_responses": {
+      "GET /client/clients?SearchText=maya.chen.demo@example.com": {
+        "PaginationResponse": { "RequestedLimit": 100, "RequestedOffset": 0, "PageSize": 0, "TotalResults": 0 },
+        "Clients": []
+      },
+      "_skip_membership_call": "No client found → activeclientmemberships and clientservices are not called.",
+      "GET /client/activeclientmemberships": null,
+      "GET /client/clientservices": null
+    },
+    "derived": {
+      "platform_client_id": null,
+      "tier": "new",
+      "active_membership_ids": [],
+      "credits_remaining": 0,
+      "credit_redeems_against_program_ids": [],
+      "member_discount_pct": 0
+    }
+  },
+
+  "jordan": {
+    "display_name": "Jordan Patel",
+    "tier_label": "Returning customer",
+    "tier_label_short": "RETURNING",
+    "narrative": "Came in for a one-off Lash Lift last year. No membership. Receives standard pricing — no Intro promo (already used their first-visit slot), no Member discount.",
+    "lead_form": {
+      "first_name": "Jordan",
+      "last_name": "Patel",
+      "email": "jordan.patel.demo@example.com",
+      "phone": "412-555-0298",
+      "marketing_consent": false
+    },
+    "mindbody_responses": {
+      "GET /client/clients?SearchText=jordan.patel.demo@example.com": {
+        "PaginationResponse": { "RequestedLimit": 100, "RequestedOffset": 0, "PageSize": 1, "TotalResults": 1 },
+        "Clients": [
+          {
+            "Id": "DEMO-20011",
+            "UniqueId": 80011,
+            "FirstName": "Jordan",
+            "LastName": "Patel",
+            "Email": "jordan.patel.demo@example.com",
+            "MobilePhone": "4125550298",
+            "CreationDate": "2025-03-14T16:08:42.121",
+            "IsProspect": false,
+            "HomeLocation": { "Id": 1, "Name": "Deka Lash PA - Green Tree" }
+          }
+        ]
+      },
+      "GET /client/activeclientmemberships?ClientId=DEMO-20011": {
+        "PaginationResponse": { "RequestedLimit": 100, "RequestedOffset": 0, "PageSize": 0, "TotalResults": 0 },
+        "ClientMemberships": []
+      },
+      "GET /client/clientservices?ClientId=DEMO-20011": {
+        "PaginationResponse": { "RequestedLimit": 100, "RequestedOffset": 0, "PageSize": 0, "TotalResults": 0 },
+        "ClientServices": []
+      }
+    },
+    "derived": {
+      "platform_client_id": "DEMO-20011",
+      "tier": "returning",
+      "active_membership_ids": [],
+      "credits_remaining": 0,
+      "credit_redeems_against_program_ids": [],
+      "member_discount_pct": 0
+    }
+  },
+
+  "riley": {
+    "display_name": "Riley Thompson",
+    "tier_label": "TrueXpress Member",
+    "tier_label_short": "MEMBER",
+    "narrative": "Active TrueXpress Membership ($115/mo, auto-renewing). 6 credits remaining across 3 stacked monthly purchases. Each credit redeems as 1 TrueXpress Full Set OR 2 TrueXpress Refills. Gets the 10% Member discount on all 36 (Member)-tagged services in the broader catalog.",
+    "lead_form": {
+      "first_name": "Riley",
+      "last_name": "Thompson",
+      "email": "riley.thompson.demo@example.com",
+      "phone": "412-555-0376",
+      "marketing_consent": true
+    },
+    "mindbody_responses": {
+      "GET /client/clients?SearchText=riley.thompson.demo@example.com": {
+        "PaginationResponse": { "RequestedLimit": 100, "RequestedOffset": 0, "PageSize": 1, "TotalResults": 1 },
+        "Clients": [
+          {
+            "Id": "DEMO-30012",
+            "UniqueId": 80012,
+            "FirstName": "Riley",
+            "LastName": "Thompson",
+            "Email": "riley.thompson.demo@example.com",
+            "MobilePhone": "4125550376",
+            "CreationDate": "2022-10-05T18:25:28.783",
+            "IsProspect": false,
+            "HomeLocation": { "Id": 1, "Name": "Deka Lash PA - Green Tree" }
+          }
+        ]
+      },
+      "GET /client/activeclientmemberships?ClientId=DEMO-30012": {
+        "PaginationResponse": { "RequestedLimit": 100, "RequestedOffset": 0, "PageSize": 3, "TotalResults": 3 },
+        "ClientMemberships": [
+          {
+            "Id": 7001, "MembershipId": 12, "Name": "TrueXpress Membership",
+            "ProductId": 100118, "ActiveDate": "2025-10-02T00:00:00",
+            "ExpirationDate": "2026-10-01T00:00:00", "Count": 15, "Remaining": 2,
+            "Current": true, "SiteId": 5748465,
+            "Program": { "Id": 10, "Name": "1. Full Set", "ScheduleType": "Appointment", "PricingRelationships": null }
+          },
+          {
+            "Id": 7002, "MembershipId": 12, "Name": "TrueXpress Membership",
+            "ProductId": 100118, "ActiveDate": "2026-05-05T00:00:00",
+            "ExpirationDate": "2026-11-05T00:00:00", "Count": 2, "Remaining": 2,
+            "Current": true, "SiteId": 5748465,
+            "Program": { "Id": 10, "Name": "1. Full Set", "ScheduleType": "Appointment", "PricingRelationships": null }
+          },
+          {
+            "Id": 7003, "MembershipId": 12, "Name": "TrueXpress Membership",
+            "ProductId": 100118, "ActiveDate": "2026-06-05T00:00:00",
+            "ExpirationDate": "2026-11-05T00:00:00", "Count": 2, "Remaining": 2,
+            "Current": true, "SiteId": 5748465,
+            "Program": { "Id": 10, "Name": "1. Full Set", "ScheduleType": "Appointment", "PricingRelationships": null }
+          }
+        ]
+      },
+      "GET /client/clientservices?ClientId=DEMO-30012": {
+        "PaginationResponse": { "RequestedLimit": 100, "RequestedOffset": 0, "PageSize": 3, "TotalResults": 3 },
+        "ClientServices": [
+          {
+            "Id": 7001, "Name": "TrueXpress Member Benefits | 1 Full Set or 2 Refills",
+            "ProductId": 100118, "Count": 15, "Remaining": 2, "Current": true,
+            "ActiveDate": "2025-10-02T00:00:00", "ExpirationDate": "2026-10-01T00:00:00",
+            "ClientID": "DEMO-30012", "SiteId": 5748465,
+            "Program": { "Id": 10, "Name": "1. Full Set",
+              "PricingRelationships": { "PaysFor": [11], "PaidBy": [7] } }
+          },
+          {
+            "Id": 7002, "Name": "TrueXpress Member Benefits | 1 Full Set or 2 Refills",
+            "ProductId": 100118, "Count": 2, "Remaining": 2, "Current": true,
+            "ActiveDate": "2026-05-05T00:00:00", "ExpirationDate": "2026-07-03T00:00:00",
+            "ClientID": "DEMO-30012", "SiteId": 5748465,
+            "Program": { "Id": 10, "Name": "1. Full Set",
+              "PricingRelationships": { "PaysFor": [11], "PaidBy": [7] } }
+          },
+          {
+            "Id": 7003, "Name": "TrueXpress Member Benefits | 1 Full Set or 2 Refills",
+            "ProductId": 100118, "Count": 2, "Remaining": 2, "Current": true,
+            "ActiveDate": "2026-06-05T00:00:00", "ExpirationDate": "2026-08-03T00:00:00",
+            "ClientID": "DEMO-30012", "SiteId": 5748465,
+            "Program": { "Id": 10, "Name": "1. Full Set",
+              "PricingRelationships": { "PaysFor": [11], "PaidBy": [7] } }
+          }
+        ]
+      }
+    },
+    "derived": {
+      "platform_client_id": "DEMO-30012",
+      "tier": "member",
+      "active_membership_ids": [12],
+      "credits_remaining": 6,
+      "credit_redeems_against_program_ids": [10, 11],
+      "credit_redeems_for_token": "TrueXpress",
+      "credit_redeem_rule": "1 credit = 1 TrueXpress Full Set OR 2 TrueXpress Refills",
+      "credit_cost_map": { "Full Set": 1.0, "Refill": 0.5 },
+      "member_discount_pct": 10
+    }
+  },
+
+  "avery": {
+    "display_name": "Avery Singh",
+    "tier_label": "TrueXpress Member (no credits)",
+    "tier_label_short": "MEMBER",
+    "narrative": "Active TrueXpress Member. Burned through this cycle's credits. Still gets the 10% Member discount on every (Member)-tagged service. Next autopay $115 on the 5th will restore 2 credits.",
+    "lead_form": {
+      "first_name": "Avery",
+      "last_name": "Singh",
+      "email": "avery.singh.demo@example.com",
+      "phone": "412-555-0451",
+      "marketing_consent": true
+    },
+    "mindbody_responses": {
+      "GET /client/clients?SearchText=avery.singh.demo@example.com": {
+        "PaginationResponse": { "RequestedLimit": 100, "RequestedOffset": 0, "PageSize": 1, "TotalResults": 1 },
+        "Clients": [
+          {
+            "Id": "DEMO-40013",
+            "UniqueId": 80013,
+            "FirstName": "Avery",
+            "LastName": "Singh",
+            "Email": "avery.singh.demo@example.com",
+            "MobilePhone": "4125550451",
+            "CreationDate": "2024-02-19T11:04:11.500",
+            "IsProspect": false,
+            "HomeLocation": { "Id": 1, "Name": "Deka Lash PA - Green Tree" }
+          }
+        ]
+      },
+      "GET /client/activeclientmemberships?ClientId=DEMO-40013": {
+        "PaginationResponse": { "RequestedLimit": 100, "RequestedOffset": 0, "PageSize": 1, "TotalResults": 1 },
+        "ClientMemberships": [
+          {
+            "Id": 7100, "MembershipId": 12, "Name": "TrueXpress Membership",
+            "ProductId": 100118, "ActiveDate": "2026-06-05T00:00:00",
+            "ExpirationDate": "2026-08-03T00:00:00", "Count": 2, "Remaining": 0,
+            "Current": true, "SiteId": 5748465,
+            "Program": { "Id": 10, "Name": "1. Full Set", "ScheduleType": "Appointment", "PricingRelationships": null }
+          }
+        ]
+      },
+      "GET /client/clientservices?ClientId=DEMO-40013": {
+        "PaginationResponse": { "RequestedLimit": 100, "RequestedOffset": 0, "PageSize": 1, "TotalResults": 1 },
+        "ClientServices": [
+          {
+            "Id": 7100, "Name": "TrueXpress Member Benefits | 1 Full Set or 2 Refills",
+            "ProductId": 100118, "Count": 2, "Remaining": 0, "Current": true,
+            "ActiveDate": "2026-06-05T00:00:00", "ExpirationDate": "2026-08-03T00:00:00",
+            "ClientID": "DEMO-40013", "SiteId": 5748465,
+            "Program": { "Id": 10, "Name": "1. Full Set",
+              "PricingRelationships": { "PaysFor": [11], "PaidBy": [7] } }
+          }
+        ]
+      }
+    },
+    "derived": {
+      "platform_client_id": "DEMO-40013",
+      "tier": "member",
+      "active_membership_ids": [12],
+      "credits_remaining": 0,
+      "credit_redeems_against_program_ids": [10, 11],
+      "credit_redeems_for_token": "TrueXpress",
+      "credit_redeem_rule": "1 credit = 1 TrueXpress Full Set OR 2 TrueXpress Refills (cycle depleted)",
+      "credit_cost_map": { "Full Set": 1.0, "Refill": 0.5 },
+      "member_discount_pct": 10
+    }
+  },
+
+  "casey": {
+    "display_name": "Casey Morgan",
+    "tier_label": "Hybrid Member",
+    "tier_label_short": "MEMBER",
+    "narrative": "Active Hybrid Membership (MembershipId 14, 15% member discount, $145/mo). 4 Hybrid credits in the bank — credits redeem only against Hybrid Full Sets / Refills, not other lash tiers. Still qualifies for the Member price across all 36 (Member)-tagged services (because all 7 membership IDs share the same RestrictToMembershipIds set).",
+    "lead_form": {
+      "first_name": "Casey",
+      "last_name": "Morgan",
+      "email": "casey.morgan.demo@example.com",
+      "phone": "412-555-0524",
+      "marketing_consent": true
+    },
+    "mindbody_responses": {
+      "GET /client/clients?SearchText=casey.morgan.demo@example.com": {
+        "PaginationResponse": { "RequestedLimit": 100, "RequestedOffset": 0, "PageSize": 1, "TotalResults": 1 },
+        "Clients": [
+          {
+            "Id": "DEMO-50014",
+            "UniqueId": 80014,
+            "FirstName": "Casey",
+            "LastName": "Morgan",
+            "Email": "casey.morgan.demo@example.com",
+            "MobilePhone": "4125550524",
+            "CreationDate": "2023-08-22T09:51:30.044",
+            "IsProspect": false,
+            "HomeLocation": { "Id": 1, "Name": "Deka Lash PA - Green Tree" }
+          }
+        ]
+      },
+      "GET /client/activeclientmemberships?ClientId=DEMO-50014": {
+        "PaginationResponse": { "RequestedLimit": 100, "RequestedOffset": 0, "PageSize": 2, "TotalResults": 2 },
+        "ClientMemberships": [
+          {
+            "Id": 7201, "MembershipId": 14, "Name": "Hybrid Membership",
+            "ProductId": 100120, "ActiveDate": "2026-05-22T00:00:00",
+            "ExpirationDate": "2026-07-20T00:00:00", "Count": 2, "Remaining": 2,
+            "Current": true, "SiteId": 5748465,
+            "Program": { "Id": 10, "Name": "1. Full Set", "ScheduleType": "Appointment", "PricingRelationships": null }
+          },
+          {
+            "Id": 7202, "MembershipId": 14, "Name": "Hybrid Membership",
+            "ProductId": 100120, "ActiveDate": "2026-06-22T00:00:00",
+            "ExpirationDate": "2026-08-20T00:00:00", "Count": 2, "Remaining": 2,
+            "Current": true, "SiteId": 5748465,
+            "Program": { "Id": 10, "Name": "1. Full Set", "ScheduleType": "Appointment", "PricingRelationships": null }
+          }
+        ]
+      },
+      "GET /client/clientservices?ClientId=DEMO-50014": {
+        "PaginationResponse": { "RequestedLimit": 100, "RequestedOffset": 0, "PageSize": 2, "TotalResults": 2 },
+        "ClientServices": [
+          {
+            "Id": 7201, "Name": "Hybrid Member Benefits | 1 Full Set or 2 Refills",
+            "ProductId": 100120, "Count": 2, "Remaining": 2, "Current": true,
+            "ActiveDate": "2026-05-22T00:00:00", "ExpirationDate": "2026-07-20T00:00:00",
+            "ClientID": "DEMO-50014", "SiteId": 5748465,
+            "Program": { "Id": 10, "Name": "1. Full Set",
+              "PricingRelationships": { "PaysFor": [11], "PaidBy": [7] } }
+          },
+          {
+            "Id": 7202, "Name": "Hybrid Member Benefits | 1 Full Set or 2 Refills",
+            "ProductId": 100120, "Count": 2, "Remaining": 2, "Current": true,
+            "ActiveDate": "2026-06-22T00:00:00", "ExpirationDate": "2026-08-20T00:00:00",
+            "ClientID": "DEMO-50014", "SiteId": 5748465,
+            "Program": { "Id": 10, "Name": "1. Full Set",
+              "PricingRelationships": { "PaysFor": [11], "PaidBy": [7] } }
+          }
+        ]
+      }
+    },
+    "derived": {
+      "platform_client_id": "DEMO-50014",
+      "tier": "member",
+      "active_membership_ids": [14],
+      "credits_remaining": 4,
+      "credit_redeems_against_program_ids": [10, 11],
+      "credit_redeems_for_token": "Hybrid",
+      "credit_redeem_rule": "1 credit = 1 Hybrid Full Set OR 2 Hybrid Refills",
+      "credit_cost_map": { "Full Set": 1.0, "Refill": 0.5 },
+      "member_discount_pct": 15
+    }
+  }
+}
